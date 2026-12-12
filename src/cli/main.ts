@@ -7,6 +7,7 @@ import { initJob, readJob, readState } from '../state/jobs.js';
 import { readJson, optionalJson, safeFile } from '../state/files.js';
 import { validateResearch } from '../domain/validation.js';
 import { readContent, preparePost, recordReview, loadDraft } from '../editorial/bundle.js';
+import { exportLocalPost } from '../editorial/export.js';
 import { bodyLength, titleSimilarities, validateBodyStyleWarnings } from '../editorial/post.js';
 import { collectImages, runProcess } from '../images/collect.js';
 import {
@@ -46,6 +47,7 @@ node dist/cli.js <command> [options]
   capture:run --job 작업폴더 [--slot 이미지슬롯]
   post:prepare --job 작업폴더
   post:review --job 작업폴더 --fingerprint 값 --reviewer 검토자
+  post:export --job 작업폴더 [--out 출력상위폴더]  수동 입력용 제목 폴더(post.txt + image_01~) 내보내기
   draft:check --job 작업폴더
   draft:run --job 작업폴더
   draft:resume --job 작업폴더
@@ -126,6 +128,7 @@ export async function main(argv: string[]): Promise<number> {
         'capture:run',
         'post:prepare',
         'post:review',
+        'post:export',
         'draft:check',
         'draft:run',
         'draft:resume',
@@ -202,6 +205,8 @@ export async function main(argv: string[]): Promise<number> {
       else if (command === 'post:review') {
         await recordReview(job, required('fingerprint'), required('reviewer'));
         output = { status: 'reviewed' };
+      } else if (command === 'post:export') {
+        output = await exportLocalPost(job, config, { outRoot: options.out });
       } else if (command === 'draft:check') {
         const draft = await loadDraft(job);
         if (config.blogId && config.blogId !== draft.blogId)

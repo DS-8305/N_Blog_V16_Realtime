@@ -136,6 +136,16 @@ node dist/cli.js draft:run --job $jobPath
 node dist/cli.js job:status --job $jobPath
 ```
 
+네이버 자동 입력 대신 직접 복사·붙여넣기로 수동 발행할 경우, `post:export`로 제목 폴더(`workspaces/<제목>/`)에 `post.txt`와 `image_01.<ext>`~`image_NN.<ext>` 이미지를 한 번에 내보낼 수 있습니다.
+
+```powershell
+node dist/cli.js post:export --job $jobPath
+# 저장 상위 폴더를 지정하려면 --out 사용
+node dist/cli.js post:export --job $jobPath --out 'workspaces'
+```
+
+`post.txt`의 소제목은 마크다운 인용구(`> 소제목`) 형식으로 작성되어 복사·붙여넣기 시 네이버 스마트에디터 ONE의 인용구 1 스타일로 바로 적용할 수 있으며, 본문 내 `[image_01.<ext>]` 위치 표시, 관련 글 링크 3개, 사진 출처, 태그 10개, `[제목 후보]` 7개, `[이미지 출처 URL]` 목록이 함께 포함됩니다.
+
 `post:review`는 검토 결과를 기록하는 명령입니다. 해당 명령이나 구조 검사가 사실 확인·이미지 검토를 자동 수행하지는 않습니다. 원고·출처·이미지를 변경하면 검토가 만료됩니다. 입력이 시작된 작업은 새 작업으로 다시 작성해야 합니다.
 
 ## 원고와 이미지 형식

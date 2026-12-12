@@ -26,6 +26,9 @@ class GoogleProvider(BrowserProvider):
         const img = card.querySelector('img.Q4LuWd,img.YQ4gaf,img');
         if(!img || seen.has(img)) continue;
         seen.add(img);
+        if(!card.querySelector('a[href*="imgres"]')) {
+          img.dispatchEvent(new MouseEvent('mouseover', {bubbles: true}));
+        }
         const link=card.querySelector('a[href*="imgres"]');
         results.push({element:card.querySelector('a.wXeWr')||img, id:card.dataset.docid||card.dataset.ri,
           thumbnail:img.getAttribute('data-src')||img.currentSrc||img.src,

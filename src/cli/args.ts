@@ -25,6 +25,7 @@ const valueNames: Record<string, string> = {
   '--body-min': 'bodyMin',
   '--body-max': 'bodyMax',
   '--images-per-section': 'imagesPerSection',
+  '--out': 'out',
 };
 export function parseArgs(argv: string[]): { command: string; options: Record<string, string> } {
   const command = argv[0] ?? 'help',

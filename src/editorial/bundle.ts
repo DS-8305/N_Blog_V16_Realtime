@@ -13,7 +13,7 @@ import { validateResearch, type ResearchValidationOptions } from '../domain/vali
 import { validatePost, bodyLength } from './post.js';
 import { validateAssets } from '../images/assets.js';
 import relatedPosts from '../../config/related-posts.json' with { type: 'json' };
-const relatedHeading = /^(?:인용구\s*소제목\s*[:=]\s*)?함께\s*보기\s*좋은\s*이슈$/;
+export const relatedHeading = /^(?:인용구\s*소제목\s*[:=]\s*)?함께\s*보기\s*좋은\s*이슈$/;
 
 export function normalizeConclusion(conclusion: string[]): string[] {
   const lines = conclusion.flatMap((entry) =>
@@ -30,7 +30,7 @@ export function normalizeConclusion(conclusion: string[]): string[] {
   });
 }
 
-function conclusionWithRelatedLinks(conclusion: string[]): string[] {
+export function conclusionWithRelatedLinks(conclusion: string[]): string[] {
   const normalized = normalizeConclusion(conclusion);
   const headingIndex = normalized.findIndex((line) => line === '함께 보기 좋은 이슈');
   if (headingIndex < 0) return normalized;
